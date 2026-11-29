@@ -74,18 +74,30 @@ if view == "Migrant Guide":
             horizontal=True
         )
     with right:
-        year = st.selectbox("Year", years, index=len(years) - 1)
+        # A three-year window needs three years behind it, so the earliest
+        # end-year offered is the third year of the data.
+        guide_years = years[charts.GUIDE_WINDOW - 1:]
+        year = st.selectbox("Period ending", guide_years,
+                            index=len(guide_years) - 1)
 
     table = charts.guide_table(data, group, year)
 
     if table.empty:
-        st.warning(f"There is not enough data for {year}. Try an earlier year.")
+        st.warning(f"There is not enough data up to {year}. Try an earlier period.")
         st.stop()
 
+    first_year = year - charts.GUIDE_WINDOW + 1
     st.markdown(
         "🟢 among the better third of EU countries &nbsp;&nbsp; "
         "🟡 around the middle &nbsp;&nbsp; "
         "🔴 among the harder third"
+    )
+    st.caption(
+        f"Figures are averaged over {first_year}-{year}. Migrant populations "
+        "are small in several countries, so a single year can move by ten "
+        "points on sampling noise alone. Averaging three years gives a steadier "
+        "picture. The Expert View shows single years if you want to see the "
+        "year-to-year movement."
     )
 
     def as_display(rows):
@@ -108,9 +120,9 @@ if view == "Migrant Guide":
                  height=min(760, 36 * len(display) + 40))
 
     st.caption(
-        "The percentage is the share of people in your group, in that country, "
-        "in that situation. The colour compares that country with the rest of "
-        "the EU in the same year."
+        "The percentage is the average share of people in your group, in that "
+        "country, in that situation. The colour compares that country with the "
+        "rest of the EU over the same period."
     )
 
     if not thin.empty:
@@ -118,7 +130,7 @@ if view == "Migrant Guide":
         with st.expander(f"Not enough data to rank: {names}"):
             st.markdown(
                 "Eurostat does not publish a reliable figure for your group in "
-                "these countries for most indicators in this year, usually "
+                "these countries for most indicators in this period, usually "
                 "because the group is small there. That is a gap in the data, "
                 "**not** a sign that these countries are good or bad. "
                 "Whatever figures do exist are shown below."
@@ -161,7 +173,7 @@ if view == "Migrant Guide":
                 )
 
     st.info(
-        "These are averages across a whole country and a whole year. Your own "
+        "These are averages across a whole country and several years. Your own "
         "situation will depend on your job, your language, your city and much "
         "else that this data cannot see."
     )

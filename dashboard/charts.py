@@ -295,7 +295,10 @@ def country_profile(data, country, group):
 
 # ------------------------------------------------------- migrant guide logic
 
-def guide_table(data, group, year):
+GUIDE_WINDOW = 3
+
+
+def guide_table(data, group, year, window=GUIDE_WINDOW):
     """
     One row per country for the Migrant Guide.
 
@@ -305,30 +308,52 @@ def guide_table(data, group, year):
     local people is shown alongside as context, because it answers a different
     question: whether the country treats migrants differently.
 
-    Countries are placed in the best, middle or worst third of the EU for each
-    indicator, using only countries that have data that year. Terciles are used
-    rather than fixed thresholds because what counts as a high overcrowding
-    rate differs completely from what counts as a high unemployment rate.
+    Rates are averaged over the last `window` years rather than read off a
+    single year. Migrant populations are small in several countries, so a
+    single-year figure can swing by ten points on sampling noise alone:
+    Estonia's EU-born employment rate reads 82.4% in 2023 and 93.1% in 2024.
+    Showing one of those to someone deciding where to move would be
+    misleading. The Expert View keeps single years, so the volatility stays
+    visible to anyone who wants to look at it.
+
+    Countries are then placed in the best, middle or worst third of the EU for
+    each indicator. Terciles are used rather than fixed thresholds because what
+    counts as a high overcrowding rate differs completely from what counts as a
+    high unemployment rate.
     """
     rows = {}
+    window_years = range(year - window + 1, year + 1)
 
     for indicator, df in data.items():
         settings = INDICATORS[indicator]
-        snapshot = (df[(df["year"] == year) & (df["migrant_group"] == group)]
-                    .dropna(subset=["migrant_rate"]))
 
-        if len(snapshot) < MIN_COUNTRIES_FOR_TERCILES:
+        period = df[(df["year"].isin(window_years)) & (df["migrant_group"] == group)]
+        period = period.dropna(subset=["migrant_rate"])
+
+        if period.empty:
+            continue
+
+        averaged = (
+            period.groupby("country")
+                  .agg(country_name=("country_name", "first"),
+                       migrant_rate=("migrant_rate", "mean"),
+                       native_rate=("native_rate", "mean"),
+                       years_used=("migrant_rate", "count"))
+                  .reset_index()
+        )
+
+        if len(averaged) < MIN_COUNTRIES_FOR_TERCILES:
             continue
 
         # For employment a high rate is good, so the ranking is reversed.
         ascending = not settings["higher_is_better"]
-        ranked = snapshot.sort_values("migrant_rate", ascending=ascending)
+        ranked = averaged.sort_values("migrant_rate", ascending=ascending)
         cut = max(1, len(ranked) // 3)
 
         best = set(ranked.head(cut)["country"])
         worst = set(ranked.tail(cut)["country"])
 
-        for row in snapshot.itertuples():
+        for row in averaged.itertuples():
             entry = rows.setdefault(row.country, {"country": row.country,
                                                   "country_name": row.country_name})
             if row.country in best:
@@ -341,6 +366,7 @@ def guide_table(data, group, year):
             entry[f"{indicator}_band"] = band
             entry[f"{indicator}_rate"] = row.migrant_rate
             entry[f"{indicator}_native"] = row.native_rate
+            entry[f"{indicator}_years"] = row.years_used
 
     table = pd.DataFrame(rows.values())
     if table.empty:
