@@ -1,0 +1,21 @@
+# Capstone – Value Quality Report
+
+All four analysis-ready datasets were checked.
+
+| Dataset | Missing values | Minimum | Maximum |
+|---|---:|---:|---:|
+| Unemployment | 136 | 1.9 | 33.1 |
+| Employment | 38 | 48.9 | 93.1 |
+| Overcrowding | 85 | 0.0 | 66.7 |
+| Housing cost overburden | 93 | 0.0 | 82.9 |
+
+## Validation findings
+
+- All values are numeric.
+- No negative values were found.
+- No values above 100 were found.
+- Missing values remain in all four datasets.
+
+## Conclusion
+
+The datasets passed basic numeric range checks. Further analysis will account for missing observations and verify comparisons between groups.

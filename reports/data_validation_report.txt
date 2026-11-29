@@ -1,0 +1,22 @@
+# Capstone – Data Validation Report
+
+**Project:** Migrant Employment and Housing Gaps in Europe
+
+## Validation results
+
+All four cleaned Eurostat datasets were checked.
+
+| Check | Result |
+|---|---|
+| Unique countries | 27 in all datasets |
+| Required years (2015–2024) | Present |
+| Comparison groups | 3 in all datasets |
+| Duplicate country/group rows | 0 |
+
+## Conclusion
+
+All four datasets passed the structural validation checks.
+
+The datasets contain the expected EU-27 countries, year columns and comparison groups, with no duplicate country/group records.
+
+Missing observations remain and will be handled separately during analysis.

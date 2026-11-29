@@ -1,0 +1,41 @@
+# Capstone – Migrant–Native Gap Calculation Summary
+
+**Project:** Migrant Employment and Housing Gaps in Europe  
+**Period:** 2015–2024  
+**Countries:** EU-27
+
+## Calculation results
+
+| Indicator | Total comparisons | Available gaps | Missing gaps |
+|---|---:|---:|---:|
+| Employment | 540 | 506 | 34 |
+| Unemployment | 540 | 408 | 132 |
+| Overcrowding | 540 | 455 | 85 |
+| Housing cost overburden | 540 | 449 | 91 |
+| **Total** | **2,160** | **1,818** | **342** |
+
+Overall gap data coverage: approximately 84.2%.
+
+## Initial observations
+
+- Employment has the highest data coverage.
+- Unemployment has the largest number of missing comparisons.
+- Housing indicators have similar levels of data coverage.
+- Missing values have not been replaced with zero or estimated values.
+
+## Method
+
+For each country and year, the migrant group's indicator value was compared with the native-born or national group's value.
+
+**Gap = Migrant rate − Native-born / national rate**
+
+Employment and unemployment comparisons use country of birth. Housing comparisons use citizenship.
+
+Positive and negative gaps indicate differences in the measured rates, not causes or explanations for those differences.
+
+## Next steps
+
+- Analyse country-level differences.
+- Examine changes over time.
+- Identify countries with larger and smaller gaps.
+- Prepare visualisations and interactive dashboard components.

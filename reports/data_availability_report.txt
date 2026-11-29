@@ -1,0 +1,27 @@
+# Capstone – Data Availability Report
+
+**Project:** Migrant Employment and Housing Gaps in Europe  
+**Period:** 2015–2024  
+**Countries:** EU-27
+
+## Data coverage results
+
+Each group has 270 possible observations (27 countries × 10 years).
+
+| Dataset | Native / National | Other EU | Non-EU |
+|---|---:|---:|---:|
+| Unemployment | 266/270 | 186/270 | 222/270 |
+| Employment | 266/270 | 244/270 | 262/270 |
+| Overcrowding | 270/270 | 213/270 | 242/270 |
+| Housing cost overburden | 268/270 | 210/270 | 239/270 |
+
+## Initial observations
+
+- Native-born / national groups have almost complete data coverage.
+- Employment data has relatively good coverage across all groups.
+- Unemployment data has the largest missing-data problem, particularly for the other-EU group.
+- Housing indicators also have missing observations, particularly for migrant groups.
+
+## Missing-data decision
+
+Missing values will not be replaced with zero or invented averages. They will be retained and handled transparently during analysis. Comparisons will use available matching observations where appropriate.
